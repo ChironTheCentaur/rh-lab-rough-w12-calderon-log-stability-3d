@@ -1,0 +1,44 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "RoughW12CalderonLogStability3DChallenge.rough_w12_calderon_log_stability_3d",
+    "RoughW12CalderonLogStability3DChallenge.rough_w12_calderon_log_stability_nonlipschitz_betaW_3d"
+  ],
+  "definition_names": [
+    "RoughW12CalderonLogStability3DChallenge.Rd",
+    "RoughW12CalderonLogStability3DChallenge.R3",
+    "RoughW12CalderonLogStability3DChallenge.b3",
+    "RoughW12CalderonLogStability3DChallenge.AnisoMatR",
+    "RoughW12CalderonLogStability3DChallenge.boxCoordEquiv",
+    "RoughW12CalderonLogStability3DChallenge.boxCube",
+    "RoughW12CalderonLogStability3DChallenge.boxPoint",
+    "RoughW12CalderonLogStability3DChallenge.boxSetND",
+    "RoughW12CalderonLogStability3DChallenge.gradVec",
+    "RoughW12CalderonLogStability3DChallenge.VanishesBoxBdryR",
+    "RoughW12CalderonLogStability3DChallenge.H1Ambient",
+    "RoughW12CalderonLogStability3DChallenge.jet4",
+    "RoughW12CalderonLogStability3DChallenge.IsH1Jet",
+    "RoughW12CalderonLogStability3DChallenge.H1Box3",
+    "RoughW12CalderonLogStability3DChallenge.H10Box3",
+    "RoughW12CalderonLogStability3DChallenge.h1AnisoBilin",
+    "RoughW12CalderonLogStability3DChallenge.IsWeakH1AnisoHarmonic",
+    "RoughW12CalderonLogStability3DChallenge.isoMat3",
+    "RoughW12CalderonLogStability3DChallenge.HasWeakH1MeasDtNDistLe",
+    "RoughW12CalderonLogStability3DChallenge.HasWeakGrad",
+    "RoughW12CalderonLogStability3DChallenge.IsHabConductivityW12",
+    "RoughW12CalderonLogStability3DChallenge.habA",
+    "RoughW12CalderonLogStability3DChallenge.dA",
+    "RoughW12CalderonLogStability3DChallenge.energyK",
+    "RoughW12CalderonLogStability3DChallenge.rateTheta",
+    "RoughW12CalderonLogStability3DChallenge.psiW",
+    "RoughW12CalderonLogStability3DChallenge.betaW",
+    "RoughW12CalderonLogStability3DChallenge.dphiW"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

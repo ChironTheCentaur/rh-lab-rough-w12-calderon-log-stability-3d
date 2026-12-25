@@ -1,0 +1,18 @@
+{
+  "title": "Unconditional Quantitative Logarithmic Stability for Rough W^{1,2} 3D Calderon Conductivities (Lean 4.36.0)",
+  "upload_type": "software",
+  "description": "Standalone Lean 4.36.0 + Mathlib formalization of unconditional quantitative logarithmic stability (log 1/delta)^(-s^3/576) for rough W^{1,2} 3D Calderon conductivities with order-s L^2 translation modulus on grad log gamma, plus an explicit non-Lipschitz Holder-1/2 witness beta_W at s = 1/2.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Calderon problem",
+    "rough conductivities",
+    "logarithmic stability",
+    "inverse problems"
+  ]
+}

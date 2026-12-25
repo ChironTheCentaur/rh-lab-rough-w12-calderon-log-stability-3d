@@ -1,0 +1,2 @@
+#print axioms RoughW12CalderonLogStability3DChallenge.rough_w12_calderon_log_stability_3d
+#print axioms RoughW12CalderonLogStability3DChallenge.rough_w12_calderon_log_stability_nonlipschitz_betaW_3d

@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Unconditional Quantitative Logarithmic Stability for Rough W^(1,2) 3D Calderon Conductivities
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization of unconditional quantitative logarithmic stability for rough W^(1,2) conductivities in the 3D Calderon inverse conductivity problem directly from measurable weak H^1(Q_L) Dirichlet-to-Neumann maps: for conductivities gamma_1, gamma_2 in W^(1,2) with c <= gamma_j <= C, gamma_j = 1 off B_R, bounded L^2 log-gradient ||a_j||_2^2 <= A_bar, and L^2 translation modulus ||a_j(. - z) - a_j||_2 <= M ||z||^s (0 < s <= 1, Besov B^(1+s)_(2,infty)), uniform constants C_0, delta_0 > 0 yield exp(-K) ||a_1 - a_2||_2^2 <= C_0 (log(1/delta))^(-s^3/576) for all 0 < delta <= delta_0, together with an explicit application to the genuinely non-Lipschitz Holder-1/2 conductivity beta_W(x) = 1 + psi_W(x) ||x||^(1/2)/4 at s = 1/2 (rate (log(1/delta))^(-1/4608)).'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.AP
+  msc2020:
+  - 35R30
+  - 35J25
+sources:
+- title: Uniqueness in Calderon's problem for conductivities with unbounded gradient
+  authors:
+  - Boaz Haberman
+  type: paper
+  location: Communications in Mathematical Physics 340 (2015), 639-659; doi:10.1007/s00220-015-2460-3
+  relationship: adapts
+  author_endorsement: n/a
+  note: Adapts Haberman's averaged Bourgain-type CGO estimates and quantitative log-ratio energy step in 3D to derive an explicit uniform logarithmic stability rate (log(1/delta))^(-s^3/576) for W^(1,2) conductivities with an order-s L^2 translation modulus on grad log gamma, with an explicit non-Lipschitz beta_W witness.
+- title: Stability of the Calderon problem for less regular conductivities
+  authors:
+  - Pedro Caro
+  - Andoni Garcia
+  - Juan Manuel Reyes
+  type: paper
+  location: Journal of Differential Equations 254 (2013), no. 2, 469-492; doi:10.1016/j.jde.2012.08.018
+  relationship: adapts
+  author_endorsement: n/a
+  note: Context for quantitative logarithmic stability below C^2 regularity; our Lean theorem works directly in W^(1,2) with an order-s L^2 modulus on grad log gamma (strictly weaker than Lipschitz, exemplified by beta_W).
+completeness:
+  scope: complete
+  note: Both comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Formalized explicit mollification rates, quantitative rotation/rank-count/kernel limits, trace-norm data-error bounds from measurable weak H^1 DtN distance, smooth energy step, schedule optimization to (log(1/delta))^(-s^3/576), and the non-Lipschitz Holder-1/2 witness beta_W at s=1/2.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
+fidelity:
+  divergences: 'None between Palomar.Challenge and Palomar.Solution. Scope notes: conductivities are in W^(1,2) with an order-s L^2 translation modulus on grad log(sqrt(gamma)) (0 < s <= 1) and equal 1 outside B_R inside a cube Q_L (L >= 2(R+2)); the stability bound controls ||grad log(sqrt(gamma_1)) - grad log(sqrt(gamma_2))||_(L^2)^2 with explicit exponent s^3/576 and existential uniform constants C_0, delta_0 > 0.'
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry and strictly standard axioms.
+alignment:
+  namespace: RoughW12CalderonLogStability3DChallenge
+  statements:
+  - source: Uniform quantitative logarithmic stability (log(1/delta))^(-s^3/576) for rough W^(1,2) 3D conductivities with order-s L^2 modulus
+    lean: RoughW12CalderonLogStability3DChallenge.rough_w12_calderon_log_stability_3d
+    module: Palomar.Solution
+    status: proved
+    note: Bridges measurable weak H^1 DtN distance and IsHabConductivityW12 to W12StabLogRate3D.stability_w12_log_rate.
+  - source: Non-Lipschitz Holder-1/2 witness (1, beta_W) at s = 1/2 with rate (log(1/delta))^(-1/4608), positive L^2 separation, and DtN separation
+    lean: RoughW12CalderonLogStability3DChallenge.rough_w12_calderon_log_stability_nonlipschitz_betaW_3d
+    module: Palomar.Solution
+    status: proved
+    note: Combines RoughJumpWitness3D.not_lipschitz_betaW with W12StabLogRateExample3D.stability_w12_log_rate_betaW, integral_dA_betaW_pos, and not_hasWeakDtNDistLe_betaW.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes upstream Apache-2.0 helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []
