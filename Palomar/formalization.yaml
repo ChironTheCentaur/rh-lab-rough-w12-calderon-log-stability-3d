@@ -55,7 +55,7 @@ automation:
   spend_usd: subscription-based
   notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
 fidelity:
-  divergences: 'None between Palomar.Challenge and Palomar.Solution. Scope notes: conductivities are in W^(1,2) with an order-s L^2 translation modulus on grad log(sqrt(gamma)) (0 < s <= 1) and equal 1 outside B_R inside a cube Q_L (L >= 2(R+2)); the stability bound controls ||grad log(sqrt(gamma_1)) - grad log(sqrt(gamma_2))||_(L^2)^2 with explicit exponent s^3/576 and existential uniform constants C_0, delta_0 > 0.'
+  divergences: 'None between Palomar.Challenge and Palomar.Solution. Scope notes: (1) conductivities lie in W^(1,2) with an order-s L^2 translation modulus on a_j = grad log(sqrt(gamma_j)) (0 < s <= 1, i.e. log gamma_j in B^(1+s)_(2,infty)(R^3) for s < 1), not bare W^(1,2); by 3D Besov embedding, for s > 1/2 this class embeds into W^(1,3)(R^3), while only 0 < s <= 1/2 extends outside W^(1,3)(R^3); (2) the witness beta_W (s = 1/2) is non-Lipschitz and outside W^(2,2), while ||grad beta_W|| ~ ||x||^(-1/2) lies in L^p for p < 6 (hence beta_W in W^(1,3)(R^3)); (3) conductivities equal 1 outside B_R inside a cube Q_L with collar L >= 2(R+2), and the bound controls ||grad log(sqrt(gamma_1)) - grad log(sqrt(gamma_2))||_(L^2)^2 with explicit exponent s^3/576 and existential uniform constants C_0, delta_0.'
 review:
   status: self-assessed
   reviewers:
