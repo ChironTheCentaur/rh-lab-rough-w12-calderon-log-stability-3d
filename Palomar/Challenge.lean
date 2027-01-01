@@ -7,7 +7,12 @@ module
 public import Mathlib
 
 /-!
-# Challenge: Unconditional Quantitative Logarithmic Stability for Rough `W^{1,2}` 3D Calderón Conductivities
+# Challenge: Explicit-Exponent Logarithmic Stability for 3D Calderón Conductivities
+
+Conductivities `γ` with `γ − 1 ∈ W^{1,2}(ℝ³)` (bounded, `γ = 1` outside `B_R`, weak gradient `dγ ∈ L²`)
+and an order-`s` `L²` first-difference translation modulus on the log-gradient
+`a = ∇ log √γ = dγ / (2γ)` (`habA γ dγ`). The same normalization `∇ log √γ` is used in the energy
+bound, the translation modulus, and the conclusion.
 -/
 
 set_option autoImplicit false
@@ -95,13 +100,19 @@ noncomputable def dphiW (x : R3) : R3 :=
   (1 / 4 : ℝ) • (‖x‖ ^ (1 / 2 : ℝ) • gradient psiW x +
     (psiW x * (1 / 2) * ‖x‖ ^ (-3 / 2 : ℝ)) • x)
 
-/-- **Unconditional Quantitative Logarithmic Stability for Rough `W^{1,2}` 3D Calderón Conductivities:**
-Fix `c, C, R`, cube side `L ≥ 2(R + 2)`, `Ā ≥ 0`, `M ≥ 0`, and Besov smoothness `0 < s ≤ 1`.
-There exist uniform constants `C₀, δ₀ > 0` (independent of the conductivities) such that for every
-pair of rough `W^{1,2}` conductivities `(γ₁, dγ₁), (γ₂, dγ₂)` with `c ≤ γ_j ≤ C`, `γ_j = 1` outside
-`B_R`, `‖a_j‖₂² ≤ Ā` (`a_j = ∇ log √γ_j`), and `L²` translation modulus `‖a_j(· - z) - a_j‖₂ ≤ M ‖z‖^s`
-whose measurable weak `H¹(Q_L)` DtN pairings are `δ`-close (`0 < δ ≤ δ₀`):
-`exp(-energyK c C c C) * ∫ ‖a₁ - a₂‖² ≤ C₀ * (log (1 / δ))^{-(s^3 / 576)}`. -/
+/-- **Explicit-exponent logarithmic stability (3D Calderón, `γ − 1 ∈ W^{1,2}`).**
+Fix `c, C, R`, a cube side `L > 0` with `L ≥ 2(R + 2)`, `Ā ≥ 0`, `M ≥ 0`, and `0 < s ≤ 1`. There
+exist constants `C₀, δ₀` with `δ₀ > 0` (independent of the conductivities and of `δ`) such that for
+every pair `(γ₁, dγ₁), (γ₂, dγ₂)` satisfying `IsHabConductivityW12 γ_j dγ_j c C R` (measurable,
+`0 < c ≤ γ_j ≤ C`, `γ_j = 1` and `dγ_j = 0` outside `B_R`, `dγ_j ∈ L²` the weak gradient of `γ_j`;
+equivalently `γ_j − 1 ∈ W^{1,2}(ℝ³)`), with `a_j = ∇ log √γ_j = dγ_j / (2γ_j)`:
+* energy bound `∫ ‖a_j‖² ≤ Ā`;
+* first-difference translation modulus `∫ ‖a_j(x − z) − a_j(x)‖² dx ≤ (M ‖z‖^s)²` for all `z`
+  (for `s < 1` equivalent to `a_j ∈ B^s_{2,∞}`; at `s = 1` this first-difference bound is stronger
+  than `a_j ∈ B^1_{2,∞}`);
+* measurable weak `H¹(Q_L)` DtN pairings `δ`-close with `0 < δ ≤ δ₀`;
+
+we have `exp(-energyK c C c C) * ∫ ‖a₁ - a₂‖² ≤ C₀ * (log (1 / δ))^{-(s^3 / 576)}`. -/
 theorem rough_w12_calderon_log_stability_3d {c C R M s Abar L : ℝ} (hs : 0 < s) (hs1 : s ≤ 1)
     (hM : 0 ≤ M) (hAbar : 0 ≤ Abar) (hL : 0 < L) (hLR : 2 * (R + 2) ≤ L) :
     ∃ C₀ δ₀ : ℝ, 0 < δ₀ ∧ ∀ (γ₁ γ₂ : R3 → ℝ) (dγ₁ dγ₂ : R3 → R3),
@@ -117,11 +128,17 @@ theorem rough_w12_calderon_log_stability_3d {c C R M s Abar L : ℝ} (hs : 0 < s
         C₀ * Real.log (1 / δ) ^ (-rateTheta s) := by
   sorry
 
-/-- **Application to a Concrete Non-Lipschitz Hölder-`1/2` Pair `(1, β_W)` (`s = 1/2`):**
-`β_W(x) = 1 + ψ_W(x) ‖x‖^{1/2} / 4` is not Lipschitz for any `K`, satisfies `W^{1,2}` with `s = 1/2`
-(`rateTheta (1/2) = 1/4608`), has strictly positive `L²` log-gradient separation `∫ ‖a₁ - a₂‖² > 0`,
-satisfies the explicit logarithmic stability estimate on `Q_6`, and therefore its weak `H¹(Q_6)` DtN
-map cannot be `δ`-close to that of `γ = 1` for sufficiently small `δ > 0`. -/
+/-- **The pair `(1, β_W)` at `s = 1/2`.** With `β_W(x) = 1 + ψ_W(x) ‖x‖^{1/2} / 4`, this theorem
+asserts exactly four conclusions:
+1. `β_W` is not Lipschitz: for every `K` there are `x, y` with `K * dist x y < |β_W x - β_W y|`;
+2. positive log-gradient separation `0 < ∫ ‖∇ log √1 - ∇ log √β_W‖²`;
+3. the stability estimate on `Q_6`: there exist `C₀, δ₀ > 0` such that for `0 < δ ≤ δ₀`,
+   `δ`-closeness of the weak `H¹(Q_6)` DtN pairings implies
+   `exp(-energyK 1 (5/4) 1 (5/4)) * ∫ ‖a₁ - a₂‖² ≤ C₀ * (log (1 / δ))^{-1/4608}`;
+4. small-error DtN separation: there is `δ₁ > 0` such that for all `0 < δ ≤ δ₁` the weak
+   `H¹(Q_6)` DtN pairings of `1` and `β_W` are not `δ`-close.
+Admissibility of `1` and `β_W` and the order-`1/2` modulus of `∇ log √β_W` are supporting library
+lemmas, not conclusions of this theorem; Hölder-`1/2` continuity of `β_W` is not asserted here. -/
 theorem rough_w12_calderon_log_stability_nonlipschitz_betaW_3d :
     (∀ K : ℝ, ∃ x y : R3, K * dist x y < |betaW x - betaW y|) ∧
     (0 < ∫ x, ‖dA (fun _ => (1 : ℝ)) (fun _ => (0 : R3)) betaW dphiW x‖ ^ 2) ∧
